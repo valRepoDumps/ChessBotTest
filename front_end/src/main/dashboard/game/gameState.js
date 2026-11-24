@@ -12,11 +12,12 @@ export function createGameState() {
     currentFen: START_FEN,  // last position confirmed by the engine
     gameOver: false,
     computerSide: false,    // false | 'w' | 'b'
-    panel: null,            // 'editor' | 'saves' | 'vs-computer' | null
+    panel: null,            // 'editor' | 'saves' | 'vs-computer' | players | null
     msg: '',
     connected: false,
     flags: flagsFromParsed(parseFen(START_FEN)),
     promotion: null,        // { from, to, color } while the picker is open
+
   };
 
   function applyFen(fen) {

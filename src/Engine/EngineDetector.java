@@ -1,5 +1,6 @@
 package Engine;
 
+import Common.FilesManagementUtils;
 import com.google.gson.JsonObject;
 import org.jetbrains.annotations.NotNull;
 
@@ -23,6 +24,31 @@ import java.util.concurrent.*;
  *
  * You can also pass a file instead of a folder (for example your own jar); its parent folder is used.
  *
+ package Engine;
+
+ import Common.FilesManagementUtils;
+ import com.google.gson.JsonObject;
+ import org.jetbrains.annotations.NotNull;
+
+ import java.io.*;
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.*;
+ import java.util.*;
+ import java.util.concurrent.*;
+
+ /**
+ * Finds UCI chess engines (Stockfish, Leela, Komodo, Ethereal, ...) near a folder you already know.
+ *
+ * It does not rely on file names. Every executable-looking file within maxDepth levels
+ * below the known folder is launched and sent "uci". If it answers "uciok" it is an engine,
+ * and its "id name" / "id author" lines are read so you can show a proper name in your GUI.
+ *
+ * "2 levels" means the engine can sit directly in the folder or inside a subfolder:
+ *   known/engine.exe
+ *   known/some-folder/engine.exe
+ *
+ * You can also pass a file instead of a folder (for example your own jar); its parent folder is used.
+ *
  * Usage:
  *   List<EngineDetector.EngineInfo> all = EngineDetector.detect(Path.of("C:/chess"));
  *   Optional<EngineDetector.EngineInfo> first = EngineDetector.detectFirst(Path.of("C:/chess"));
@@ -31,7 +57,7 @@ import java.util.concurrent.*;
  * or Program Files, where it could start installers or unrelated apps for a moment.
  */
 public final class EngineDetector {
-    public static final Path ENGINES_FOLDER = Path.of("D:\\Coding\\Java\\ChessBot\\ChessBot\\resources\\Engines");
+    public static final Path ENGINES_FOLDER = Path.of("resources", "Engines");
 
     public record EngineInfo(Path path, String name, String author) {
         @NotNull
@@ -84,43 +110,14 @@ public final class EngineDetector {
     }
 
     private static List<EngineInfo> detect(Path known, int maxDepth, int limit) {
-        Path root = Files.isRegularFile(known) ? known.toAbsolutePath().getParent() : known;
         List<EngineInfo> engineInfos = new ArrayList<>();
 
-        for (Path candidate : candidates(root, maxDepth)) {
+        // Files that might be programs, shallowest first. Nothing is launched here.
+        for (Path candidate : FilesManagementUtils.findFiles(known, maxDepth, EngineDetector::looksLikeProgram)) {
             probe(candidate).ifPresent(engineInfos::add);
             if (engineInfos.size() >= limit) break;
         }
         return engineInfos;
-    }
-
-    /** Files that might be programs, shallowest first. Nothing is launched here. */
-    private static List<Path> candidates(Path root, int maxDepth) {
-        List<Path> hits = new ArrayList<>();
-        if (root == null || !Files.isDirectory(root)) return hits;
-
-        try {
-            Files.walkFileTree(root, EnumSet.noneOf(FileVisitOption.class), maxDepth,
-                    new SimpleFileVisitor<Path>() {
-                        @NotNull
-                        @Override
-                        public FileVisitResult visitFile(@NotNull Path file, @NotNull BasicFileAttributes attrs) {
-                            if (looksLikeProgram(file)) hits.add(file.toAbsolutePath().normalize());
-                            return FileVisitResult.CONTINUE;
-                        }
-
-                        @NotNull
-                        @Override
-                        public FileVisitResult visitFileFailed(@NotNull Path file, IOException e) {
-                            return FileVisitResult.CONTINUE;   // permission denied etc.
-                        }
-                    });
-        } catch (IOException ignored) {
-            // unreadable folder: use whatever was found so far
-        }
-
-        hits.sort(Comparator.comparingInt(Path::getNameCount).thenComparing(Comparator.naturalOrder()));
-        return hits;
     }
 
     private static boolean looksLikeProgram(Path file) {

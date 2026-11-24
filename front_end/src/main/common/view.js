@@ -3,13 +3,14 @@
 
 export function createView(S, send, panels) {
   function build() {
-    const { editor, saves, 'vs-computer': computer } = panels;
+    const { editor, saves, players, 'vs-computer': computer } = panels;
+
     return {
       board: S.board, highlights: S.highlights, selected: S.selected,
       busy: S.busy, mode: editor.isActive() ? 'edit' : 'play', msg: S.msg, connected: S.connected,
       panel: S.panel, computerSide: S.computerSide, flags: S.flags,
       promotion: S.promotion,
-      ...editor.view(), ...saves.view(), ...computer.view(),
+      ...editor.view(), ...saves.view(), ...computer.view(), ...players.view()
     };
   }
 

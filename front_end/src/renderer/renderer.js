@@ -15,6 +15,7 @@ function el(tag, props = {}, ...kids) {
   node.append(...kids);
   return node;
 }
+
 const note = (ul, text) => ul.append(el('li', { className: 'empty', textContent: text }));
 
 let V = null;                 // last view
@@ -68,6 +69,7 @@ function renderPromotion(v) {
 function renderSaves({ ok, reason, saves = [], loading }) {
   const ul = $('save-list');
   ul.replaceChildren();
+
   if (loading) return note(ul, 'Loading…');
   if (!ok) return note(ul, `Could not load saves: ${reason}`);
   if (!saves.length) return note(ul, 'No saved games yet. Name this game and save it.');
@@ -84,12 +86,41 @@ function renderSaves({ ok, reason, saves = [], loading }) {
 function renderEngines({ ok, reason, list, loading }) {
   const ul = $('engine-list');
   ul.replaceChildren();
-  if (loading) return note(ul, 'Loading…');
+  if (loading) return note(ul, 'Loading...');
   if (!ok) return note(ul, `Could not load engines: ${reason}`);
   if (!list.length) return note(ul, 'No engines found.');
   list.forEach((e, i) => ul.append(el('li', {},
     el('div', {}, el('span', { textContent: e.name }), el('small', { textContent: e.author })),
     el('button', { textContent: e.inUse ? 'In use' : 'Use', disabled: e.inUse, onclick: () => send('use-engine', { index: i }) }))));
+}
+
+function renderPlayers({ ok, reason, list = [], currentId, loading } = {}) {
+  const ul = $('player-list');
+  ul.replaceChildren();
+  if (loading) return note(ul, 'Loading...');
+  if (!ok) return note(ul, `Could not load players: ${reason}`);
+  if (!list.length) return note(ul, 'No players found.');
+  for (const p of list) {
+    const inUse = p.id === currentId;
+    ul.append(el('li', {},
+      el('div', {}, el('span', { textContent: p.name })),
+      el('button', { textContent: inUse ? 'Current profile' : 'Switch profile', disabled: inUse,
+                     onclick: () => send('use-player', { player_id: p.id }) }),
+      el('button', { textContent: 'Delete', disabled: inUse,
+                     onclick: () => send('delete-player', { player_id: p.id }) })));
+  }
+}
+
+let lastPlayerKey = null;
+function renderCurrentPlayer(p) {
+  const key = p ? `${p.id}|${p.name}|${p.elo}|${p.imgSrc}` : '';
+  if (key === lastPlayerKey) return;   // render() runs on every push; don't rebuild (and flicker) the <img>
+  lastPlayerKey = key;
+  $('curr-player').replaceChildren(...(p ? [
+    el('img', { className: 'avatar', src: p.imgSrc, alt: '' }),
+    el('div', {}, el('span', { className: 'name', textContent: p.name }),
+                  el('small', { textContent: `Elo ${p.elo}` })),
+  ] : [el('span', { className: 'name', textContent: 'No player selected' })]));
 }
 
 // check -> checkbox, spin -> number within min/max, combo -> select, string -> text
@@ -166,7 +197,7 @@ function render(v) {
   $('conn').textContent = v.connected ? 'External application connected' : 'Waiting for external application';
   $('btn-undo').disabled = v.busy || v.mode !== 'play';
 
-  for (const id of ['editor', 'saves', 'vs-computer']) $(id).hidden = id !== v.panel;
+  for (const id of ['editor', 'saves', 'vs-computer', 'players']) $(id).hidden = id !== v.panel;
   document.body.classList.toggle('panel-open', !!v.panel);
 
   // editor
@@ -189,6 +220,12 @@ function render(v) {
   $('vc-options').disabled = !v.computerSide;
   renderEngines(v.engines);
   renderOptions(v.options, v.advancedOpen);
+
+  // profiles
+  $('btn-players').classList.toggle('active', v.panel === 'players')
+  renderPlayers(v.players);
+  console.log(v.players);
+  console.log(v);
 }
 
 // ================= Input -> intents =================
@@ -211,7 +248,7 @@ $('palette').append(erase);
 $('palette').addEventListener('click', (e) => {
   const tool = e.target.closest('button')?.dataset.tool;
   if (tool) send('editor-tool', { tool });
-});
+}); 
 
 const click = (id, fn) => $(id).addEventListener('click', fn);
 click('btn-undo', () => send('undo'));
@@ -236,6 +273,9 @@ $('vc-side').addEventListener('change', sendComputer);
 click('btn-refresh-engines', () => send('refresh-engines'));
 click('btn-advanced', () => send('toggle-advanced'));
 click('btn-apply-advanced', () => send('apply-advanced'));
+
+click('btn-players', () => send('toggle-players'));
+click('btn-refresh-players', () => send('refresh-players'));
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && V?.promotion) send('promotion', { piece: null });

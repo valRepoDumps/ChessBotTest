@@ -6,6 +6,7 @@ import { savesRequest } from './savesRequest.js';
 import { optionRequest } from './optionRequest.js';
 import { listEngineOptions, listEngines } from './engineRequest.js';
 import { getValidMovesRequest } from './movesRequest.js';
+import { listPlayers } from './playerRequest.js';
 
 export const backend = {
   // ---- saves ----
@@ -48,4 +49,21 @@ export const backend = {
 
   setEngineOption: (d) => optionRequest('set_engine_option', d),
   setEnginePreset: (d) => optionRequest('set_engine_preset', d),
+
+  // ---- players ----
+  // These answer with player data, not a board, so they must not go through boardRequest
+  // (it rejects any response without a "fen").
+  listPlayers: () => listPlayers('list_players'),
+
+  createPlayer: (d) =>
+    changePlayers('create_player', d,
+      { okNotice: `Player "${d?.name}" created`, failPrefix: 'Could not create player' }),
+
+  deletePlayer: (d) =>
+    changePlayers('delete_player', d,
+      { okNotice: 'Player deleted', failPrefix: 'Could not delete player' }),
+
+  setCurrentPlayer: (d) =>
+    setCurrentPlayer('set_player', d,
+      { okNotice: 'Player switched', failPrefix: 'Could not switch player' }),
 };

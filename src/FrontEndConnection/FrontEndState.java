@@ -5,12 +5,12 @@ import ChessLogic.Evaluation.Evaluation;
 import ChessLogic.MinimalChessGame;
 import ChessResources.GameSaver.GameSaveManager;
 import Engine.Engine;
+import Player.PlayerDetector;
 import Player.PlayerState;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -26,7 +26,7 @@ public class FrontEndState implements Debuggable {
     private final GameSaveManager saves;
     public boolean isDebuggable = true;
 
-    private ArrayList<PlayerState> localPlayers = new ArrayList<>();
+    private PlayerState currentPlayer = null;
     private PlayerState currentOpponent = null;
     
     public FrontEndState(MinimalChessGame game, Path saveDir) {
@@ -87,7 +87,15 @@ public class FrontEndState implements Debuggable {
         this.currentOpponent = currentOpponent;
     }
 
-    public void addLocalPlayer(PlayerState playerState){
-        localPlayers.add(playerState);
+    public PlayerState getCurrentPlayer(){ return currentPlayer; }
+    public void changeCurrentPlayer(PlayerState newPlayer) { this.currentPlayer = newPlayer;}
+
+    public void changeCurrentPlayer(String playerId) throws IOException{
+        Optional<PlayerState> newPlayer = PlayerDetector.findById(playerId);
+        if (newPlayer.isEmpty()){
+            throw new IOException("There doesnt exist a player with id: " + playerId);
+        }else{
+            currentPlayer = newPlayer.get();
+        }
     }
 }

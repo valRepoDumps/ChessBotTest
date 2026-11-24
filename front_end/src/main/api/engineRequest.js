@@ -1,4 +1,5 @@
 import {request, send} from '../state.js'
+import { TIME_OUT_MS } from '../common/constants.js';
 
 export async function listEngineOptions(type, payload){
   const r = await request(type, { advanced: true, ...payload });
@@ -12,7 +13,7 @@ export async function listEngineOptions(type, payload){
 }
 
 export async function listEngines(type){
-  const r = await request(type, {}, 30000);   // the backend starts each candidate to check it
+  const r = await request(type, {}, TIME_OUT_MS);   // the backend starts each candidate to check it
   const ok = r.ok !== false;
   return { ok, reason: ok ? '' : (r.reason || 'no response'),
           engines: ok && Array.isArray(r.engines) ? r.engines : [] };

@@ -1,6 +1,7 @@
 //Opens, closes and toggles the side panels (editor, saves, vs-computer).
 //A panel may define onOpen() and onClose({ restore }).
 
+
 export function createPanelManager(S, panels, push) {
   function openPanel(name) {
     if (S.panel) panels[S.panel].onClose?.({ restore: true });
@@ -17,6 +18,7 @@ export function createPanelManager(S, panels, push) {
   }
 
   function togglePanel(name) {
+    console.log(`Toggling ${name}`);
     if (S.panel === name) closePanel(true);
     else openPanel(name);
   }

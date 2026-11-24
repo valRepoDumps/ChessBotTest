@@ -2,17 +2,20 @@
 
 export function createComputerPanel(ctx) {
   const { state, backend, push, runBusy } = ctx;
+
   const P = {
     engines: { loading: true },
     usedEngineKey: null,
     advancedOpen: false,
     options: { rev: 0, visible: false, presets: [], advanced: [] },
   };
+
   const pendingOptions = new Map();   // option name -> new value, sent by Apply
 
   function engineView() {
     const r = P.engines;
     if (r.loading || !r.ok) return { loading: !!r.loading, ok: r.ok, reason: r.reason };
+    
     return {
       ok: true,
       list: r.engines.map((e) => ({

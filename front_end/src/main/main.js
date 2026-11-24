@@ -24,6 +24,7 @@ function createWindow() {
 
   // The game needs the window, so it is created here, not at the top of the file.
   const game = initIpc(state.win);
+
   hooks.update_board = game.onUpdateBoard;
   hooks.notice = game.onNotice;
   hooks.saves = game.onSaves;
@@ -43,3 +44,4 @@ app.on('window-all-closed', () => {
   wss.close();
   app.quit();
 });
+

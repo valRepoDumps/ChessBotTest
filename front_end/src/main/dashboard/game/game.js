@@ -18,14 +18,20 @@ import { createPanelManager } from '../panels/panelManager.js';
 import { createEditorPanel } from '../panels/editorPanel.js';
 import { createSavesPanel } from '../panels/savesPanel.js';
 import { createComputerPanel } from '../panels/computerPanel.js';
+import {createProfilePanel} from '../panels/profilePanel.js';
 
 import { createGameState, createRunBusy } from './gameState.js';
 
 export function createGame(backend, send) {
   const { S, applyFen, clearSelection } = createGameState();
   const panels = {};
+
+  //function to be used to push view into the renderer. 
+
   const { push } = createView(S, send, panels);
   const runBusy = createRunBusy(S, push);
+
+  //automatically push panel into view (as in panel will auto updated view when it is changed in some ways. )
   const panelManager = createPanelManager(S, panels, push);
 
   // What the game offers to its panels and event handlers.
@@ -38,7 +44,10 @@ export function createGame(backend, send) {
   const editor = createEditorPanel(ctx);
   const saves = createSavesPanel(ctx);
   const computer = createComputerPanel(ctx);
-  Object.assign(panels, { editor, saves, 'vs-computer': computer });
+  const players = createProfilePanel(ctx);
+
+  //use panel name in object == to its id in index.html.
+  Object.assign(panels, { editor, saves, 'vs-computer': computer, players });
 
   const events = createBackendEvents(ctx, editor);
 
@@ -135,5 +144,5 @@ export function createGame(backend, send) {
     return fn ? fn(intent) : undefined;
   }
 
-  return { handle, ...events, onSaves: saves.onSaves };
+  return { handle, ...events, onSaves: saves.onSaves, onPlayers: players.onPlayers, onCurrentPlayer: players.onCurrentPlayer };
 }
