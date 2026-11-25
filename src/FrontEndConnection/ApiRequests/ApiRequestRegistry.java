@@ -6,7 +6,10 @@ import FrontEndConnection.ApiRequests.ChangeBoardStateRequests.NewGameRequest;
 import FrontEndConnection.ApiRequests.ChangeBoardStateRequests.UndoTurnRequest;
 import FrontEndConnection.ApiRequests.EngineRequests.*;
 import FrontEndConnection.ApiRequests.MiscRequests.GetValidMovesRequest;
+import FrontEndConnection.ApiRequests.PlayerRequests.CreatePlayerRequest;
+import FrontEndConnection.ApiRequests.PlayerRequests.DeletePlayerRequest;
 import FrontEndConnection.ApiRequests.PlayerRequests.ListPlayersRequest;
+import FrontEndConnection.ApiRequests.PlayerRequests.SetCurrentPlayerRequest;
 import FrontEndConnection.ApiRequests.SaveRequests.DeleteSaveRequest;
 import FrontEndConnection.ApiRequests.SaveRequests.ListSavesRequest;
 import FrontEndConnection.ApiRequests.SaveRequests.LoadGameRequest;
@@ -38,9 +41,9 @@ public final class ApiRequestRegistry {
             Map.entry("install_engine",      new InstallEngineRequest()),
 
             Map.entry("list_players",        new ListPlayersRequest()),
-            Map.entry("create_player",       new ListPlayersRequest()),
-            Map.entry("delete_player",       new ListPlayersRequest()),
-            Map.entry("set_player",          new ListPlayersRequest())
+            Map.entry("create_player",       new CreatePlayerRequest()),
+            Map.entry("delete_player",       new DeletePlayerRequest()),
+            Map.entry("set_player",          new SetCurrentPlayerRequest())
     );
 
     private ApiRequestRegistry() {}

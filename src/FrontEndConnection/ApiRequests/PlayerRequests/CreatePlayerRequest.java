@@ -31,7 +31,8 @@ public final class CreatePlayerRequest implements ApiRequest {
         int elo;
         try {
             JsonElement eloElement = req.get("elo");
-            if (eloElement == null || eloElement.isJsonNull()) return failure(id, "elo is required");
+            if (eloElement == null || eloElement.isJsonNull())
+                return failure(id, "elo is required");
             elo = eloElement.getAsInt();
         } catch (RuntimeException e) {   // not a number, or not a whole number
             return failure(id, "elo must be a whole number");

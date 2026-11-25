@@ -10,7 +10,7 @@ import java.nio.file.Paths;
 
 import static Common.JsonUtils.require;
 
-public class InstallEngineRequest implements ApiRequest {
+public final class InstallEngineRequest implements ApiRequest {
     @Override
     public JsonObject request(FrontEndState state, JsonObject req, String id) throws Exception{
         String pathString = require(req, "path");

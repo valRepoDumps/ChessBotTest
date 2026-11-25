@@ -151,10 +151,4 @@ public class FrontEndAPI implements Debuggable {
 
     //endregion
 
-    /** Kept for existing callers. */
-    public static JsonArray movesToJsonArray(List<ChessMove> moves) {
-        return JsonUtils.movesToJsonArray(moves);
-    }
-
-
 }

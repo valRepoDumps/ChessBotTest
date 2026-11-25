@@ -66,11 +66,22 @@ public final class EngineDetector {
             return name + " (" + path + ")";
         }
 
+        public String id() {
+            if (path != null) {
+                String key = path.toAbsolutePath().normalize().toString();
+                return UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8)).toString();
+            }
+            else {
+                return UUID.randomUUID().toString();
+            }
+        }
+
         public JsonObject toJson() {
             JsonObject s = new JsonObject();
             s.addProperty("path", path.toString());
             s.addProperty("name", name);
             s.addProperty("author", author);
+            s.addProperty("id", this.id());
             return s;
         }
     }

@@ -15,10 +15,7 @@ public final class ListPlayersRequest implements ApiRequest {
     public JsonObject request(FrontEndState state, JsonObject req, String id) {
         JsonArray arr = new JsonArray();
         for (PlayerState p : PlayerDetector.detect()) {
-            JsonObject entry = new JsonObject();
-            entry.addProperty("player_id", p.getId());
-            entry.addProperty("name", p.getName());
-            arr.add(entry);
+            arr.add(p.toJson());
         }
 
         JsonObject o = base("list_players_response", id);

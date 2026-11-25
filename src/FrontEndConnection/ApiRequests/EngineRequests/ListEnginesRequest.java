@@ -2,6 +2,7 @@ package FrontEndConnection.ApiRequests.EngineRequests;
 
 import Engine.EngineDetector;
 import FrontEndConnection.ApiRequests.ApiRequest;
+import FrontEndConnection.FrontEndAPI;
 import FrontEndConnection.FrontEndState;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -14,9 +15,7 @@ public final class ListEnginesRequest implements ApiRequest {
         JsonArray engines = new JsonArray();
 
         // the built-in engine is always available and is the default one
-        JsonObject builtIn = new JsonObject();
-        builtIn.addProperty("name", "MyEngine");
-        builtIn.addProperty("author", "Built-in");
+        JsonObject builtIn = FrontEndState.DefaultEngine.toJson();
         builtIn.addProperty("builtin", true);
         engines.add(builtIn);
 

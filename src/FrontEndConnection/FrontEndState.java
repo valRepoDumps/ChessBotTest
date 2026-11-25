@@ -5,6 +5,7 @@ import ChessLogic.Evaluation.Evaluation;
 import ChessLogic.MinimalChessGame;
 import ChessResources.GameSaver.GameSaveManager;
 import Engine.Engine;
+import Engine.EngineDetector;
 import Player.PlayerDetector;
 import Player.PlayerState;
 
@@ -18,7 +19,12 @@ import java.util.regex.Pattern;
  * Everything an ApiRequest may need to read or change: the current game,
  * the evaluator attached to it and the save manager.
  */
+
 public class FrontEndState implements Debuggable {
+    public static final Engine.EngineDetector.EngineInfo DefaultEngine
+            = new EngineDetector.EngineInfo(
+                    null, "My Engine", "Built-in");
+
     private static final Pattern SAVE_ID_PATTERN = Pattern.compile("save_(\\d{1,9})");
 
     private volatile MinimalChessGame game;   // replaced by new_game / load_game
@@ -26,8 +32,8 @@ public class FrontEndState implements Debuggable {
     private final GameSaveManager saves;
     public boolean isDebuggable = true;
 
-    private PlayerState currentPlayer = null;
-    private PlayerState currentOpponent = null;
+    private PlayerState currentPlayer = PlayerState.DEFAULT_PLAYER;
+    private PlayerState currentOpponent = PlayerState.DEFAULT_PLAYER;
     
     public FrontEndState(MinimalChessGame game, Path saveDir) {
         this.game = game;

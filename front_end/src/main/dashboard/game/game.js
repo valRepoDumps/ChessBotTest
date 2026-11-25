@@ -137,6 +137,7 @@ export function createGame(backend, send) {
     ...editor.handlers,
     ...saves.handlers,
     ...computer.handlers,
+    ...players.handlers
   };
 
   async function handle(intent) {

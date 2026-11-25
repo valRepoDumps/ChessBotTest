@@ -32,7 +32,8 @@ function createWindow() {
 
   state.win.setMenuBarVisibility(false);
   state.win.loadFile(indexPath);
-  state.win.webContents.on('did-finish-load', () => send('connection', !!state.client));
+  state.win.webContents.on('did-finish-load', 
+    () => send('connection', !!state.client));
   state.win.webContents.openDevTools();   // remove when done debugging
 }
 

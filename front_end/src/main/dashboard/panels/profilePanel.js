@@ -43,15 +43,22 @@ export function createProfilePanel(ctx) {
 
   const handlers = {
     'toggle-players': () => ctx.togglePanel('players'),
+
     'refresh-players': () => {
       P.list = { ...P.list, loading: true };
       push();
       return backend.listPlayers();
     },
+
     'use-player': ({ player_id }) =>
       runBusy('Switching player…', () => backend.setCurrentPlayer({ player_id })),
+
     'delete-player': ({ player_id }) =>
       runBusy('Deleting player…', () => backend.deletePlayer({ player_id })),
+    
+    'create-player': ({name, elo, image_path, password_hash}) =>
+      runBusy('Adding player...', () => 
+        backend.createPlayer({name, elo, image_path, password_hash}))
   };
 
   return { onOpen, view, handlers, onPlayers, onCurrentPlayer };

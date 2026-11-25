@@ -90,8 +90,11 @@ function renderEngines({ ok, reason, list, loading }) {
   if (!ok) return note(ul, `Could not load engines: ${reason}`);
   if (!list.length) return note(ul, 'No engines found.');
   list.forEach((e, i) => ul.append(el('li', {},
-    el('div', {}, el('span', { textContent: e.name }), el('small', { textContent: e.author })),
-    el('button', { textContent: e.inUse ? 'In use' : 'Use', disabled: e.inUse, onclick: () => send('use-engine', { index: i }) }))));
+    el('div', {}, 
+      el('span', { textContent: e.name }), el('small', { textContent: e.author })),
+    el('button', 
+      { textContent: e.inUse ? 'In use' : 'Use', 
+        disabled: e.inUse, onclick: () => send('use-engine', { index: i }) }))));
 }
 
 function renderPlayers({ ok, reason, list = [], currentId, loading } = {}) {
@@ -121,6 +124,38 @@ function renderCurrentPlayer(p) {
     el('div', {}, el('span', { className: 'name', textContent: p.name }),
                   el('small', { textContent: `Elo ${p.elo}` })),
   ] : [el('span', { className: 'name', textContent: 'No player selected' })]));
+}
+
+
+function openPlayerDialog() {
+  if (document.querySelector('.dialog-overlay')) return;
+
+  const name = el('input', { placeholder: 'Name', maxLength: 32 });
+  const elo = el('input', { type: 'number', placeholder: 'Elo', min: 0, max: 3500, value: 1200 });
+  const err = el('small', { className: 'error' });
+  const close = () => overlay.remove();
+
+  const submit = () => {
+    const n = name.value.trim();
+    const e = Number(elo.value);
+    if (!n) { err.textContent = 'Name is required'; return name.focus(); }
+    if (!Number.isInteger(e) || e < 0 || e > 3500) { err.textContent = 'Elo must be a whole number from 0 to 3500'; return elo.focus(); }
+    send('create-player', { name: n, elo: e, image_path: null, password_hash: null });
+    close();
+  };
+
+  const overlay = el('div', { className: 'dialog-overlay' },
+    el('form', { className: 'dialog-box', onsubmit: (ev) => { ev.preventDefault(); submit(); } },
+      el('h3', { textContent: 'New player' }),
+      el('label', {}, 'Name', name),
+      el('label', {}, 'Elo', elo),
+      err,
+      el('div', { className: 'row' },
+        el('button', { type: 'button', textContent: 'Cancel', onclick: close }),
+        el('button', { type: 'submit', textContent: 'Create' }))));
+  overlay.onclick = (ev) => { if (ev.target === overlay) close(); };
+  document.body.append(overlay);
+  name.focus();
 }
 
 // check -> checkbox, spin -> number within min/max, combo -> select, string -> text
@@ -276,9 +311,13 @@ click('btn-apply-advanced', () => send('apply-advanced'));
 
 click('btn-players', () => send('toggle-players'));
 click('btn-refresh-players', () => send('refresh-players'));
+click('btn-add-player', openPlayerDialog);
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && V?.promotion) send('promotion', { piece: null });
+  if (e.key !== 'Escape') return;
+  if (V?.promotion) send('promotion', { piece: null });
+  document.querySelector('.dialog-overlay')?.remove();
+  //remove dialog-overlay if click esc. 
 });
 
 // board (delegated)

@@ -7,6 +7,9 @@ import java.nio.file.Path;
 import java.util.UUID;
 
 public class PlayerState {
+    public static final PlayerState DEFAULT_PLAYER =
+            new PlayerState("Anonymous", 1000, null);
+
     private final String id;        // stable, survives renames
     private String name;
     private int elo;
@@ -44,7 +47,7 @@ public class PlayerState {
 
     public JsonObject toJson() {
         JsonObject s = new JsonObject();
-        s.addProperty("id", id);
+        s.addProperty("player_id", id);
         s.addProperty("name", name);
         s.addProperty("elo", elo);
         if (imageFile != null) s.addProperty("imageFile", imageFile);

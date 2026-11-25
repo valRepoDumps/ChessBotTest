@@ -17,7 +17,6 @@ export function createGameState() {
     connected: false,
     flags: flagsFromParsed(parseFen(START_FEN)),
     promotion: null,        // { from, to, color } while the picker is open
-
   };
 
   function applyFen(fen) {

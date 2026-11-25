@@ -1,0 +1,1 @@
+export const EDITOR_PANEL_NAME = "editor";

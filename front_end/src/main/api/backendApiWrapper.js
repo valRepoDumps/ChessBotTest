@@ -6,7 +6,7 @@ import { savesRequest } from './savesRequest.js';
 import { optionRequest } from './optionRequest.js';
 import { listEngineOptions, listEngines } from './engineRequest.js';
 import { getValidMovesRequest } from './movesRequest.js';
-import { listPlayers } from './playerRequest.js';
+import { listPlayers, changePlayers } from './playerRequest.js';
 
 export const backend = {
   // ---- saves ----

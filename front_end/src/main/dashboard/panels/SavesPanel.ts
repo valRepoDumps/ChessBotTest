@@ -1,0 +1,1 @@
+export const SAVES_PANEL_NAME = "saves";
