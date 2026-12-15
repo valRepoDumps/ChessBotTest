@@ -5,9 +5,10 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "main.js",
+  "main": "src/main/main.ts",
   "scripts": {
-    "start": "electron-forge start",
+    "build:preload": "esbuild src/preload/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=src/preload/preload.cjs",
+    "start": "npm run build:preload && electron .",
     "package": "electron-forge package",
     "make": "electron-forge make",
     "test-client": "node test-client.js"
@@ -21,7 +22,9 @@
     "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
     "@electron-forge/plugin-fuses": "^7.11.2",
     "@electron/fuses": "^1.8.0",
-    "electron": "^44.4.5"
+    "@types/ws": "^8.18.2",
+    "electron": "^44.4.5",
+    "esbuild": "^0.28.2"
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1",

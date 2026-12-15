@@ -11,9 +11,11 @@ public interface Engine {
     Map<String, EngineProperty<?>> getPropertiesMap();   // key: lower-case option name
 
     /** Wire level only: send "setoption" for this property. Tracking the value is the property's job. */
-    void sendOption(EngineProperty<?> property, String value) throws IOException;
+    void
+    sendOption(EngineProperty<?> property, String value) throws IOException;
 
-    ChessMove bestMove(MinimalChessGame game) throws IOException;
+    ChessMove
+    bestMove(MinimalChessGame game) throws IOException;
 
     default boolean hasOption(String name) {
         return getPropertiesMap().containsKey(key(name));
