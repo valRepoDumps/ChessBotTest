@@ -10,7 +10,8 @@ import java.nio.file.*;
  * Safely installs a chess engine file into the default engines folder.
  */
 public final class EngineInstaller {
-
+    private static final int MAX_FILES = 500;
+    private static final long MAX_BYTES = 2L * 1024 * 1024 * 1024;   // 2 GB: nets can be large
     private EngineInstaller() {}
 
     /**
@@ -25,6 +26,7 @@ public final class EngineInstaller {
      */
     @NotNull
     public static Path install(@NotNull Path sourceEngine) throws IOException {
-        return FilesManagementUtils.install(sourceEngine, EngineDetector.ENGINES_FOLDER);
+        return FilesManagementUtils.installDirectory(
+                sourceEngine, EngineDetector.ENGINES_FOLDER, MAX_FILES, MAX_BYTES);
     }
 }

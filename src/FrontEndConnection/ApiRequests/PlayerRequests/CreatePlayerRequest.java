@@ -40,18 +40,14 @@ public final class CreatePlayerRequest implements ApiRequest {
         if (elo < 0) return failure(id, "elo cannot be negative");
 
         String imagePath = str(req, "image_path");
+        Path image = (imagePath == null || imagePath.isBlank()) ? null : Path.of(imagePath);
 
-        // TODO: placeholder, store it with the player once passwords exist
-        String passwordHash = str(req, "password_hash");
-
-        PlayerState player = new PlayerState(name.trim(), elo, Path.of(imagePath));
+        PlayerState player = new PlayerState(name.trim(), elo);
         try {
-            PlayerInstaller.save(player);
+            PlayerInstaller.install(player, image);
         } catch (IOException | IllegalArgumentException e) {
-            rollback(player);   // don't leave a half-created player behind (e.g. bad picture)
             return failure(id, describe(e));
         }
-
         return new ListPlayersRequest().request(state, req, id);
     }
 

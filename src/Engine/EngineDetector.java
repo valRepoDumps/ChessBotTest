@@ -67,21 +67,19 @@ public final class EngineDetector {
         }
 
         public String id() {
-            if (path != null) {
-                String key = path.toAbsolutePath().normalize().toString();
-                return UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8)).toString();
-            }
-            else {
-                return UUID.randomUUID().toString();
-            }
+            String key =
+                path != null ?
+                    path.toAbsolutePath().normalize().toString() :
+                    "builtin:" + name;
+            return UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8)).toString();
         }
 
         public JsonObject toJson() {
             JsonObject s = new JsonObject();
-            s.addProperty("path", path.toString());
+            s.addProperty("path", path == null ? null : path.toString());   // built-in engine has no path
             s.addProperty("name", name);
             s.addProperty("author", author);
-            s.addProperty("id", this.id());
+            s.addProperty("id", id());
             return s;
         }
     }

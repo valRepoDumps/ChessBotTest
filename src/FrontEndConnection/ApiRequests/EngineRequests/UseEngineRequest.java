@@ -14,8 +14,10 @@ public final class UseEngineRequest implements ApiRequest {
     @Override
     public JsonObject request(FrontEndState state, JsonObject req, String id) {
         JsonObject engineJson = req.getAsJsonObject("engine");
-        boolean builtin = engineJson.has("builtin") && engineJson.get("builtin").getAsBoolean();
+        boolean builtin = engineJson.has("builtin")
+                && engineJson.get("builtin").getAsBoolean();
         Evaluation evaluation = state.getEvaluation();
+
 
         try {
             if (builtin) evaluation.useDefaultEngine();

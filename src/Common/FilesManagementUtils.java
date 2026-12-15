@@ -253,4 +253,58 @@ public final class FilesManagementUtils {
             throw new IllegalArgumentException("Not a plain file name: " + name);
         }
     }
+
+    /**
+     * Safely copies a whole folder into dir as a new subfolder (named after the source folder).
+     * Copies into a temp folder first and renames it when complete, so a crash never leaves a
+     * half-installed engine. Refuses to overwrite an existing subfolder.
+     */
+    @NotNull
+    public static Path installDirectory(@NotNull Path sourceDir, @NotNull Path dir,
+                                        int maxFiles, long maxBytes) throws IOException {
+        if (!Files.isDirectory(sourceDir)) {
+            throw new IllegalArgumentException("Source must be a valid folder: " + sourceDir);
+        }
+        Path srcName = sourceDir.toAbsolutePath().getFileName();
+        if (srcName == null) throw new IllegalArgumentException("Choose a folder, not a drive root: " + sourceDir);
+
+        Path target = dir.resolve(toSafeFileName(srcName.toString(), "engine")).toAbsolutePath();
+        if (Files.exists(target)) throw new IOException("An engine folder named \"" + target.getFileName() + "\" is already installed");
+
+        Files.createDirectories(dir);
+        Path temp = dir.toAbsolutePath().resolve(target.getFileName() + ".tmp");
+        deleteRecursively(temp);   // leftover from an earlier crash
+
+        try {
+            copyTree(sourceDir.toAbsolutePath(), temp, maxFiles, maxBytes);
+            moveDirectory(temp, target);
+            return target;
+        } finally {
+            deleteRecursively(temp);   // no-op after a successful move
+        }
+    }
+
+    private static void copyTree(Path from, Path to, int maxFiles, long maxBytes) throws IOException {
+        int[] files = {0};
+        long[] bytes = {0};
+        // symbolic links are not followed, so a link can't pull in files from elsewhere
+        Files.walkFileTree(from, EnumSet.noneOf(FileVisitOption.class), Integer.MAX_VALUE,
+                new SimpleFileVisitor<Path>() {
+                    @NotNull @Override
+                    public FileVisitResult preVisitDirectory(@NotNull Path d, @NotNull BasicFileAttributes a) throws IOException {
+                        Files.createDirectories(to.resolve(from.relativize(d).toString()));
+                        return FileVisitResult.CONTINUE;
+                    }
+                    @NotNull @Override
+                    public FileVisitResult visitFile(@NotNull Path f, @NotNull BasicFileAttributes a) throws IOException {
+                        if (a.isSymbolicLink() || !a.isRegularFile()) return FileVisitResult.CONTINUE;
+                        if (++files[0] > maxFiles) throw new IOException("Folder has more than " + maxFiles + " files. Is this the right folder?");
+                        bytes[0] += a.size();
+                        if (bytes[0] > maxBytes) throw new IOException("Folder is larger than " + (maxBytes >> 20) + " MB. Is this the right folder?");
+                        Path dest = to.resolve(from.relativize(f).toString());
+                        Files.copy(f, dest, StandardCopyOption.COPY_ATTRIBUTES);   // keeps the executable bit
+                        return FileVisitResult.CONTINUE;
+                    }
+                });
+    }
 }

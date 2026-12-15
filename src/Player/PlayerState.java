@@ -7,6 +7,9 @@ import java.nio.file.Path;
 import java.util.UUID;
 
 public class PlayerState {
+    public static final String KEY = "player_id";
+    public static final String NAME = "name";
+    public static final String ELO = "elo";
     public static final PlayerState DEFAULT_PLAYER =
             new PlayerState("Anonymous", 1000, null);
 
@@ -14,6 +17,10 @@ public class PlayerState {
     private String name;
     private int elo;
     private String imageFile;       // file name inside a ProfilePicStore folder, null = no picture
+
+    public PlayerState(String name, int elo) {
+        this(UUID.randomUUID().toString(), name, elo, null);
+    }
 
     /** Only the file name of imagePath is kept, so profiles survive moving the folder. */
     public PlayerState(String name, int elo, Path imagePath) {
@@ -47,9 +54,9 @@ public class PlayerState {
 
     public JsonObject toJson() {
         JsonObject s = new JsonObject();
-        s.addProperty("player_id", id);
-        s.addProperty("name", name);
-        s.addProperty("elo", elo);
+        s.addProperty(KEY, id);
+        s.addProperty(NAME, name);
+        s.addProperty(ELO, elo);
         if (imageFile != null) s.addProperty("imageFile", imageFile);
         return s;
     }
@@ -63,9 +70,9 @@ public class PlayerState {
     @NotNull
     public static PlayerState fromJson(@NotNull JsonObject json) {
         try {
-            String id = UUID.fromString(json.get("id").getAsString()).toString();
-            String name = json.get("name").getAsString();
-            int elo = json.get("elo").getAsInt();
+            String id = UUID.fromString(json.get(KEY).getAsString()).toString();
+            String name = json.get(NAME).getAsString();
+            int elo = json.get(ELO).getAsInt();
 
             String imageFile = null;
             if (json.has("imageFile") && !json.get("imageFile").isJsonNull()) {

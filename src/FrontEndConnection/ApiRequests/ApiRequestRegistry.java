@@ -21,7 +21,7 @@ import java.util.Map;
 public final class ApiRequestRegistry {
     private static final Map<String, ApiRequest> HANDLERS = Map.ofEntries(
             Map.entry("move_request",        new MoveRequest()),
-            Map.entry("computer_move",       new ComputerMoveRequest()),
+            Map.entry("request_computer_move",       new ComputerMoveRequest()),
             Map.entry("undo_turn",           new UndoTurnRequest()),
 
             Map.entry("get_valid_moves",     new GetValidMovesRequest()),

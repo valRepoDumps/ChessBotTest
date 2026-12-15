@@ -1,0 +1,340 @@
+{
+  "configurations": {
+    "enableBoardGraphic": false,
+    "debugMode": false,
+    "allowGameEnd": true
+  },
+  "board": {
+    "pieceTypes": 12,
+    "bitboards": [
+      "8f700",
+      "40",
+      "24",
+      "81",
+      "8",
+      "10",
+      "f7000000000000",
+      "240000000000",
+      "2400000000000000",
+      "8100000000000000",
+      "800000000",
+      "1000000000000000"
+    ]
+  },
+  "properties": {
+    "raw": "405f00",
+    "sideToMove": "black",
+    "castlingFlag": 15,
+    "enPassantTarget": 0,
+    "halfMoves": 2,
+    "totalMoves": 4
+  },
+  "hash": [
+    "c8d973ea7c5ecade",
+    "37c3d9f3fbb50fa3"
+  ],
+  "currEnPassantTarget": 0,
+  "version": 1,
+  "hashGenerator": {
+    "seed1": "832f2cd802d0e39d",
+    "seed2": "44709086beff2bc1"
+  },
+  "history": [
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "ff00",
+          "42",
+          "24",
+          "81",
+          "8",
+          "10",
+          "ff000000000000",
+          "4200000000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "101e00",
+        "sideToMove": "white",
+        "castlingFlag": 15,
+        "enPassantTarget": 0,
+        "halfMoves": 0,
+        "totalMoves": 1
+      },
+      "hash": [
+        "da54b0def0fef977",
+        "392d894773a1be5"
+      ],
+      "currEnPassantTarget": 0
+    },
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "ff00",
+          "42",
+          "24",
+          "81",
+          "8",
+          "10",
+          "f7000800000000",
+          "4200000000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "103f2b",
+        "sideToMove": "black",
+        "castlingFlag": 15,
+        "enPassantTarget": 43,
+        "halfMoves": 1,
+        "totalMoves": 1
+      },
+      "hash": [
+        "c21e37a17da5d5c4",
+        "c93f09fd0ef32acf"
+      ],
+      "currEnPassantTarget": 43
+    },
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "ff00",
+          "40040",
+          "24",
+          "81",
+          "8",
+          "10",
+          "f7000800000000",
+          "4200000000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "205e00",
+        "sideToMove": "white",
+        "castlingFlag": 15,
+        "enPassantTarget": 0,
+        "halfMoves": 2,
+        "totalMoves": 2
+      },
+      "hash": [
+        "c80043a376cc059f",
+        "7eddbdfec0d03ab2"
+      ],
+      "currEnPassantTarget": 0
+    },
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "ff00",
+          "40040",
+          "24",
+          "81",
+          "8",
+          "10",
+          "f7000800000000",
+          "200200000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "207f00",
+        "sideToMove": "black",
+        "castlingFlag": 15,
+        "enPassantTarget": 0,
+        "halfMoves": 3,
+        "totalMoves": 2
+      },
+      "hash": [
+        "df4d6ab6c3ac1faa",
+        "48ac6db469ebad54"
+      ],
+      "currEnPassantTarget": 0
+    },
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "ff00",
+          "800000040",
+          "24",
+          "81",
+          "8",
+          "10",
+          "f7000000000000",
+          "200200000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "303e00",
+        "sideToMove": "white",
+        "castlingFlag": 15,
+        "enPassantTarget": 0,
+        "halfMoves": 1,
+        "totalMoves": 3
+      },
+      "hash": [
+        "b42a794ab1ab81ce",
+        "a916e611e1973aff"
+      ],
+      "currEnPassantTarget": 0
+    },
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "ff00",
+          "40",
+          "24",
+          "81",
+          "8",
+          "10",
+          "f7000000000000",
+          "200200000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "303f00",
+        "sideToMove": "black",
+        "castlingFlag": 15,
+        "enPassantTarget": 0,
+        "halfMoves": 1,
+        "totalMoves": 3
+      },
+      "hash": [
+        "66949b9c8b31af8d",
+        "dcd1c803ac7b6bc5"
+      ],
+      "currEnPassantTarget": 0
+    },
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "8f700",
+          "40",
+          "24",
+          "81",
+          "8",
+          "10",
+          "f7000000000000",
+          "200200000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "403e00",
+        "sideToMove": "white",
+        "castlingFlag": 15,
+        "enPassantTarget": 0,
+        "halfMoves": 1,
+        "totalMoves": 4
+      },
+      "hash": [
+        "8f7e0e8b87528262",
+        "137184dbb94a205e"
+      ],
+      "currEnPassantTarget": 0
+    },
+    {
+      "configurations": {
+        "enableBoardGraphic": false,
+        "debugMode": false,
+        "allowGameEnd": true
+      },
+      "board": {
+        "pieceTypes": 12,
+        "bitboards": [
+          "8f700",
+          "40",
+          "24",
+          "81",
+          "8",
+          "10",
+          "f7000000000000",
+          "240000000000",
+          "2400000000000000",
+          "8100000000000000",
+          "800000000",
+          "1000000000000000"
+        ]
+      },
+      "properties": {
+        "raw": "405f00",
+        "sideToMove": "black",
+        "castlingFlag": 15,
+        "enPassantTarget": 0,
+        "halfMoves": 2,
+        "totalMoves": 4
+      },
+      "hash": [
+        "c8d973ea7c5ecade",
+        "37c3d9f3fbb50fa3"
+      ],
+      "currEnPassantTarget": 0
+    }
+  ]
+}

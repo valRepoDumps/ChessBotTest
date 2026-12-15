@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  */
 
 public class FrontEndState implements Debuggable {
-    public static final Engine.EngineDetector.EngineInfo DefaultEngine
+    public static final EngineDetector.EngineInfo DefaultEngine
             = new EngineDetector.EngineInfo(
                     null, "My Engine", "Built-in");
 

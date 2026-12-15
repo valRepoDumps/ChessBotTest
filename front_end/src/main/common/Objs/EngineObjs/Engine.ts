@@ -1,9 +1,12 @@
-import { COLORS } from "../ChessObjs/ChessConstants"
-export class EngineObj {
-  constructor(
-    public readonly name: string,
-    public readonly author: string = '',
-  ) {}
+import { COLORS } from "../ChessObjs/ChessConstants.ts"
+
+export type EnginePath = string;
+
+export interface PickedEngineFile { path: EnginePath; }
+
+export interface EngineObj{
+  name: string;
+  author: string;
 }
 
 export const ENGINE_STATES = {
