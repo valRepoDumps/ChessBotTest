@@ -31,7 +31,7 @@ export interface RequestRegistry extends RegistryShape {
     [RequestType.NewGame]:             { request: Req.NewGameRequest;             response: Res.UpdateBoardReply };
 
     [RequestType.ListSaves]:           { request: Req.ListSavesRequest;           response: Res.ListSavesReply };
-    [RequestType.SaveGame]:            { request: Req.SaveGameRequest;            response: Res.ListSavesReply };
+    [RequestType.SaveGame]:            { request: Req.SaveGameRequest; response: Res.SaveGameReply },
     [RequestType.DeleteSave]:          { request: Req.DeleteSaveRequest;          response: Res.ListSavesReply };
     [RequestType.LoadGame]:            { request: Req.LoadGameRequest;            response: Res.UpdateBoardReply };
 
@@ -71,7 +71,7 @@ export const REGISTRY: { [K in RequestType]: RuntimeEntry<K> } = {
     [RequestType.NewGame]:             { response: ResponseType.UpdateBoard,       required: ['fen', 'game_over'] },
 
     [RequestType.ListSaves]:           { response: ResponseType.ListSaves,         required: ['saves'] },
-    [RequestType.SaveGame]:            { response: ResponseType.ListSaves,         required: ['saves'] },
+    [RequestType.SaveGame]:            { response: ResponseType.SaveGame, required: ['save_id', 'name'] },
     [RequestType.DeleteSave]:          { response: ResponseType.ListSaves,         required: ['saves'] },
     [RequestType.LoadGame]:            { response: ResponseType.UpdateBoard,       required: ['fen', 'game_over'] },
 

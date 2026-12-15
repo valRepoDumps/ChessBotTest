@@ -11,6 +11,7 @@ export const ResponseType = {
     ListPlayers: 'list_players_response',
     SetCurrentPlayer: 'set_current_player_response',
     ListOpponent: 'list_opponent_response',
+    SaveGame: 'save_game_response',
 } as const;
 
 /** Union of all wire strings: use `ResponseType` as a type. */
@@ -29,4 +30,5 @@ export declare namespace ResponseType {
     type ListPlayers = typeof ResponseType.ListPlayers;
     type SetCurrentPlayer = typeof ResponseType.SetCurrentPlayer;
     type ListOpponent = typeof ResponseType.ListOpponent;
+    type SaveGame = typeof ResponseType.SaveGame;
 }

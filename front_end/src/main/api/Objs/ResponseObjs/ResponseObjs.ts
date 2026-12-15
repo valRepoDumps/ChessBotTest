@@ -69,6 +69,13 @@ export interface ListSavesReply extends SuccessResponse {
     saves: ApiSave[];
 }
 
+export interface SaveGameReply extends SuccessResponse {
+    readonly type: ResponseType.SaveGame;
+    save_id: string;
+    name: string;
+    saved_at: string;
+}
+
 export interface ListPlayersReply extends SuccessResponse {
     readonly type: ResponseType.ListPlayers;
     players: ApiPlayer[];

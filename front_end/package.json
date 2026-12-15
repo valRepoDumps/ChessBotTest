@@ -11,7 +11,9 @@
     "start": "npm run build:preload && electron .",
     "package": "electron-forge package",
     "make": "electron-forge make",
-    "test-client": "node test-client.js"
+    "test-client": "node test-client.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@electron-forge/cli": "^7.11.2",
@@ -24,7 +26,8 @@
     "@electron/fuses": "^1.8.0",
     "@types/ws": "^8.18.2",
     "electron": "^44.4.5",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1",

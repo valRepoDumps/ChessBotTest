@@ -3,6 +3,7 @@ import { isGameOver } from "../api/Objs/ResponseObjs/ResponseObjs.ts";
 import type {
     UpdateBoardReply, GetValidMovesReply, ListEnginesReply, ListEngineOptionsReply,
     ListPlayersReply, SetCurrentPlayerReply, ListSavesReply,
+    SaveGameReply,
 } from "../api/Objs/ResponseObjs/ResponseObjs.ts";
 import type {
     ApiColor, ApiSquare, ApiFen, ApiPromotion, ApiEngine, ApiPlayer, ApiSave, ApiOption, ApiPreset, ApiValidMove,
@@ -103,3 +104,4 @@ export const toApiSaveId = (id: SaveId): { save_id: string } => ({ save_id: Stri
 export const toApiSaveName = (name: string): { name: string } => ({ name });
 export const fromApiSave = (s: ApiSave): SaveObj => ({ id: s.save_id as SaveId, name: s.name });
 export const fromApiSaveList = (r: ListSavesReply) => ({ saves: r.saves.map(fromApiSave) });
+export const fromApiSaveGame = (r: SaveGameReply): SaveObj => ({id: r.save_id as SaveId, name: r.name});

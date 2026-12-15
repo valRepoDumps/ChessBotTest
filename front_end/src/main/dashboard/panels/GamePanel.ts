@@ -204,25 +204,23 @@ export class BoardPanel extends Panel<BoardPanelHooks, BoardPanelBackend, BoardH
     private async askPromotion(from: Square, to: Square, color: Color): Promise<PromotionTarget | null> {
         const hook = this.hooks.onPromotionNeeded;
 
-        const r = await this.call('Choosing promotion', async (): Promise<PanelResponse<{ piece: PromotionTarget | null }>> => {
-            let resolveAnswer: (piece: PromotionTarget | null) => void = () => {};
-            const answer = new Promise<PromotionTarget | null>((resolve) => { resolveAnswer = resolve; });
+        let resolveAnswer: (piece: PromotionTarget | null) => void = () => {};
+        const answer = new Promise<PromotionTarget | null>((resolve) => { resolveAnswer = resolve; });
 
-            this.update(() => {
-                this._promotion = { from, to, color, showPicker: !hook, resolve: resolveAnswer };
-            });
-            try {
-                const piece = hook ? await hook({ from, to, color }) : await answer;
-                return { ok: true, piece };   // piece === null means cancelled, not an error
-            } catch (e) {
-                return failure(`Promotion hook failed: ${e}`);   // call() shows this message
-            } finally {
-                if (this._promotion) this.update(() => { this._promotion = null; });
-            }
+        this.update(() => {
+            this._promotion = { from, to, color, showPicker: !hook, resolve: resolveAnswer };
         });
-
-        if (Panel.isIgnorable(r) || !Panel.isSuccessResponse(r)) return null;
-        return r.piece;
+        try {
+            const piece = hook ? await hook({ from, to, color }) : await answer;
+            // setGame() clears _promotion while a slow hook is still running: that answer is stale.
+            const stillWanted = this._promotion?.resolve === resolveAnswer || !hook;
+            return stillWanted ? piece : null;   // null also means "cancelled"
+        } catch (e) {
+            this.changeMessage(PanelResponseCode.PANEL_ERROR, `Promotion hook failed: ${e}`);
+            return null;
+        } finally {
+            if (this._promotion?.resolve === resolveAnswer) this.update(() => { this._promotion = null; });
+        }
     }
 
     /** The renderer's answer to the picker. `null` cancels. A wrong choice keeps the picker open. */

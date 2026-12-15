@@ -91,7 +91,7 @@ export function createBackends(deps: AdapterDeps): PanelBackends {
 
     const saves: BackendOf<typeof PANEL_NAMES.SAVES_PANEL_NAME> = {
         listSaves: async () => mapReply(await api.listSaves(), conv.fromApiSaveList),
-        saveGame: async (name) => mapReply(await api.saveGame(conv.toApiSaveName(name)), conv.fromApiSaveList),
+        saveGame: async (name) => mapReply(await api.saveGame(conv.toApiSaveName(name)), conv.fromApiSaveGame),
         deleteSave: async (id) => mapReply(await api.deleteSave(conv.toApiSaveId(id)), conv.fromApiSaveList),
         loadGame: async (id) => {
             const r = await api.loadGame(conv.toApiSaveId(id));
