@@ -9,7 +9,7 @@ import { flush, deferred } from "./panelTestUtils.ts";
 
 
 // The real validation rules and view mapping are not what is tested here.
-vi.mock("../../common/playerUtils.ts", () => ({
+vi.mock("../../../common/playerUtils.ts", () => ({
     playerToView: vi.fn((p: any, currentId: unknown) => ({ id: p.id, name: p.name, isCurrent: p.id === currentId })),
     validateNewPlayer: vi.fn(() => null),
 }));

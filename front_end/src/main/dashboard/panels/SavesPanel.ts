@@ -127,7 +127,9 @@ export class SavesPanel extends Panel<SavesPanelHooks, SavesPanelBackend, SavesH
             return;
         }
 
-        this.addSave(r);
+        const { ok, ...save } = r;
+        this.addSave(save as SaveObj);
+
         this.update(() => { this._saveName = EMPTY_SAVE_NAME; });   // clear the box only after success
         this.emit(h => h.onGameSaved?.(name));
     }

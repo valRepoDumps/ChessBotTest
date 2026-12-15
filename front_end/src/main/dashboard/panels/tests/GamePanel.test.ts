@@ -6,6 +6,8 @@ import { NO_PIECE, NO_SQUARE, PROMOTION_TARGET_BY_COLOR } from "../../../common/
 import type { Square, Fen, PromotionTarget } from "../../../common/Objs/ChessObjs/ChessConstants.ts";
 import { SQUARE_MARKS } from "../../../views/panel_views/BoardPanelView.ts";
 import { flush, deferred } from "./panelTestUtils.ts";
+import { failure } from "../../../api/common/RequestUtils.ts";
+
 
 // ----- helpers -----
 const sq = (s: string) => s as Square;
@@ -245,7 +247,7 @@ describe('BoardPanel moving', () => {
         expect(backend.getValidMoves).toHaveBeenCalledTimes(1);
 
         const second = await panel.makeMove(sq('d2'), sq('d4'));
-        expect(second).toEqual({ ok: false, reason: BUSY_REASON });
+        expect(second).toEqual(failure(BUSY_REASON));
 
         slow.resolve({ ok: true, fen: AFTER_E4, isGameOver: false });
         await flush();
@@ -286,7 +288,7 @@ describe('BoardPanel promotion', () => {
 
         const r = await panel.makeMove(sq('a7'), sq('a8'));
 
-        expect(r).toEqual({ ok: false, reason: CANCELLED_REASON });
+        expect(r).toEqual(failure(CANCELLED_REASON));
         expect(backend.requestMove).not.toHaveBeenCalled();
         expect(panel.getView().promotion).toBeNull();
     });
@@ -337,7 +339,7 @@ describe('BoardPanel promotion', () => {
         await flush();
         panel.handlers['board-promotion']({ piece: null });
 
-        expect(await pending).toEqual({ ok: false, reason: CANCELLED_REASON });
+        expect(await pending).toEqual(failure(CANCELLED_REASON));
         expect(backend.requestMove).not.toHaveBeenCalled();
     });
 
@@ -363,7 +365,7 @@ describe('BoardPanel promotion', () => {
         await click(panel, 'e1');
 
         expect(backend.getValidMoves).not.toHaveBeenCalled();
-        expect(await panel.makeMove(sq('e1'), sq('e2'))).toEqual({ ok: false, reason: BUSY_REASON });
+        expect(await panel.makeMove(sq('e1'), sq('e2'))).toEqual(failure(BUSY_REASON));
 
         panel.handlers['board-promotion']({ piece: null });
         await pending;
@@ -376,7 +378,7 @@ describe('BoardPanel promotion', () => {
         await flush();
         panel.setGameFromFen(START_FEN);
 
-        expect(await pending).toEqual({ ok: false, reason: CANCELLED_REASON });
+        expect(await pending).toEqual(failure(CANCELLED_REASON));
         expect(panel.getView().promotion).toBeNull();
         expect(backend.requestMove).not.toHaveBeenCalled();
     });
