@@ -9,10 +9,11 @@ export interface SaveListPayload {
 }
 
 export type SaveListResponse = PanelResponse<SaveListPayload>;
+export type SaveResponse = PanelResponse<SaveObj>;   // new
 
 export interface SavesPanelBackend extends PanelBackend {
     listSaves(): Promise<SaveListResponse>;
-    saveGame(name: string): Promise<SaveListResponse>;
+    saveGame(name: string): Promise<SaveResponse>;
     deleteSave(saveId: SaveId): Promise<SaveListResponse>;
     loadGame(saveId: SaveId): Promise<PanelResponse>;
 }
@@ -73,6 +74,10 @@ export class SavesPanel extends Panel<SavesPanelHooks, SavesPanelBackend, SavesH
         this.update(() => { this._saves = list.saves; });
     }
 
+    private addSave(save: SaveObj): void {
+        this.applySaveList({saves: [...this._saves, save]});
+    }
+
     // ----- loading -----
     private async refreshSaves(): Promise<void> {
         const r = await this.call('Loading saves', () => this.backend.listSaves());
@@ -113,9 +118,17 @@ export class SavesPanel extends Panel<SavesPanelHooks, SavesPanelBackend, SavesH
 
     private async saveGame(): Promise<void> {
         const name = this._saveName.trim() || DEFAULT_SAVE_NAME;
-        if (!(await this.runListAction('Saving game', 'save-game', () => this.backend.saveGame(name)))) return;
+        const r = await this.call('Saving game', () => this.backend.saveGame(name));
 
-        this.update(() => { this._saveName = EMPTY_SAVE_NAME; });   // clears the name box only after a successful save
+        if (Panel.isIgnorable(r)) return;
+
+        if (!Panel.isSuccessResponse(r)) {
+            this.emit(h => h.onActionFailed?.('save-game', r.reason));
+            return;
+        }
+
+        this.addSave(r);
+        this.update(() => { this._saveName = EMPTY_SAVE_NAME; });   // clear the box only after success
         this.emit(h => h.onGameSaved?.(name));
     }
 
